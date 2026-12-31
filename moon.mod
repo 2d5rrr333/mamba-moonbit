@@ -13,9 +13,9 @@ name = "2d5rrr333/mamba-moonbit"
 
 version = "0.1.0"
 
-readme = "README.mbt.md"
+readme = "README.md"
 
-repository = ""
+repository = "https://github.com/2d5rrr333/mamba-moonbit"
 
 license = "Apache-2.0"
 
