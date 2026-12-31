@@ -50,3 +50,7 @@ jobs:
       - name: moon build --target all
         run: |
           moon build --target all
+
+      - name: Run example
+        run: |
+          moon run cmd/main
