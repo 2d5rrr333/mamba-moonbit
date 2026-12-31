@@ -1,0 +1,513 @@
+// Generated file, DON'T EDIT IT
+package "i3eg1nner/mamba-moonbit"
+
+import {
+  "matrixlt/ml_kernels/gemm",
+  "matrixlt/tensor",
+}
+
+// Values
+pub fn discretize_dt(Float, Float, Float, Float) -> Float
+
+pub let golden_conv_b : Array[Float]
+
+pub let golden_conv_w : Array[Float]
+
+pub let golden_conv_x : Array[Float]
+
+pub let golden_conv_y : Array[Float]
+
+pub let golden_dt_bias : Array[Float]
+
+pub let golden_dt_expected : Array[Float]
+
+pub let golden_dt_max : Float
+
+pub let golden_dt_min : Float
+
+pub let golden_dt_raw : Array[Float]
+
+pub let golden_equiv_a : Float
+
+pub let golden_equiv_d : Float
+
+pub let golden_equiv_state : Array[Float]
+
+pub let golden_equiv_y : Array[Float]
+
+pub let golden_m1_D : Array[Float]
+
+pub let golden_m1_a_log : Array[Float]
+
+pub let golden_m1_conv_b : Array[Float]
+
+pub let golden_m1_conv_w : Array[Float]
+
+pub let golden_m1_dt_bias : Array[Float]
+
+pub let golden_m1_dt_proj_w : Array[Float]
+
+pub let golden_m1_in_proj_w : Array[Float]
+
+pub let golden_m1_out_proj_b : Array[Float]
+
+pub let golden_m1_out_proj_w : Array[Float]
+
+pub let golden_m1_state : Array[Float]
+
+pub let golden_m1_x : Array[Float]
+
+pub let golden_m1_y : Array[Float]
+
+pub let golden_m2_D : Array[Float]
+
+pub let golden_m2_a_log : Array[Float]
+
+pub let golden_m2_conv_b : Array[Float]
+
+pub let golden_m2_conv_w : Array[Float]
+
+pub let golden_m2_dt_bias : Array[Float]
+
+pub let golden_m2_in_proj_w : Array[Float]
+
+pub let golden_m2_out_proj_b : Array[Float]
+
+pub let golden_m2_out_proj_w : Array[Float]
+
+pub let golden_m2_state : Array[Float]
+
+pub let golden_m2_x : Array[Float]
+
+pub let golden_m2_y : Array[Float]
+
+pub let golden_m3_D : Array[Float]
+
+pub let golden_m3_a_log : Array[Float]
+
+pub let golden_m3_b_bias : Array[Float]
+
+pub let golden_m3_b_norm_w : Array[Float]
+
+pub let golden_m3_c_bias : Array[Float]
+
+pub let golden_m3_c_norm_w : Array[Float]
+
+pub let golden_m3_conv_b : Array[Float]
+
+pub let golden_m3_conv_w : Array[Float]
+
+pub let golden_m3_dt_bias : Array[Float]
+
+pub let golden_m3_in_proj_w : Array[Float]
+
+pub let golden_m3_lambda_bias : Array[Float]
+
+pub let golden_m3_out_proj_b : Array[Float]
+
+pub let golden_m3_out_proj_w : Array[Float]
+
+pub let golden_m3_rot_base : Array[Float]
+
+pub let golden_m3_state : Array[Float]
+
+pub let golden_m3_x : Array[Float]
+
+pub let golden_m3_y : Array[Float]
+
+pub let golden_m3cx_D : Array[Float]
+
+pub let golden_m3cx_a_log : Array[Float]
+
+pub let golden_m3cx_b_bias : Array[Float]
+
+pub let golden_m3cx_b_norm_w : Array[Float]
+
+pub let golden_m3cx_c_bias : Array[Float]
+
+pub let golden_m3cx_c_norm_w : Array[Float]
+
+pub let golden_m3cx_conv_b : Array[Float]
+
+pub let golden_m3cx_conv_w : Array[Float]
+
+pub let golden_m3cx_dt_bias : Array[Float]
+
+pub let golden_m3cx_in_proj_w : Array[Float]
+
+pub let golden_m3cx_lambda_bias : Array[Float]
+
+pub let golden_m3cx_out_proj_b : Array[Float]
+
+pub let golden_m3cx_out_proj_w : Array[Float]
+
+pub let golden_m3cx_rot_base : Array[Float]
+
+pub let golden_m3cx_state : Array[Float]
+
+pub let golden_m3cx_x : Array[Float]
+
+pub let golden_m3cx_y : Array[Float]
+
+pub let golden_m3mimo_D : Array[Float]
+
+pub let golden_m3mimo_a_log : Array[Float]
+
+pub let golden_m3mimo_b_bias : Array[Float]
+
+pub let golden_m3mimo_b_norm_w : Array[Float]
+
+pub let golden_m3mimo_c_bias : Array[Float]
+
+pub let golden_m3mimo_c_norm_w : Array[Float]
+
+pub let golden_m3mimo_conv_b : Array[Float]
+
+pub let golden_m3mimo_conv_w : Array[Float]
+
+pub let golden_m3mimo_dt_bias : Array[Float]
+
+pub let golden_m3mimo_in_proj_w : Array[Float]
+
+pub let golden_m3mimo_lambda_bias : Array[Float]
+
+pub let golden_m3mimo_out_proj_b : Array[Float]
+
+pub let golden_m3mimo_out_proj_w : Array[Float]
+
+pub let golden_m3mimo_rot_base : Array[Float]
+
+pub let golden_m3mimo_state : Array[Float]
+
+pub let golden_m3mimo_x : Array[Float]
+
+pub let golden_m3mimo_y : Array[Float]
+
+pub let golden_m3rot_a : Float
+
+pub let golden_m3rot_b : Array[Float]
+
+pub let golden_m3rot_c : Array[Float]
+
+pub let golden_m3rot_d : Float
+
+pub let golden_m3rot_dt : Array[Float]
+
+pub let golden_m3rot_final : Array[Float]
+
+pub let golden_m3rot_init : Array[Float]
+
+pub let golden_m3rot_lam : Array[Float]
+
+pub let golden_m3rot_theta : Array[Float]
+
+pub let golden_m3rot_x : Array[Float]
+
+pub let golden_m3rot_y : Array[Float]
+
+pub let golden_m3rotfull_D : Array[Float]
+
+pub let golden_m3rotfull_a_log : Array[Float]
+
+pub let golden_m3rotfull_b_bias : Array[Float]
+
+pub let golden_m3rotfull_b_norm_w : Array[Float]
+
+pub let golden_m3rotfull_c_bias : Array[Float]
+
+pub let golden_m3rotfull_c_norm_w : Array[Float]
+
+pub let golden_m3rotfull_conv_b : Array[Float]
+
+pub let golden_m3rotfull_conv_w : Array[Float]
+
+pub let golden_m3rotfull_dt_bias : Array[Float]
+
+pub let golden_m3rotfull_in_proj_w : Array[Float]
+
+pub let golden_m3rotfull_lambda_bias : Array[Float]
+
+pub let golden_m3rotfull_out_proj_b : Array[Float]
+
+pub let golden_m3rotfull_out_proj_w : Array[Float]
+
+pub let golden_m3rotfull_rot_base : Array[Float]
+
+pub let golden_m3rotfull_state : Array[Float]
+
+pub let golden_m3rotfull_x : Array[Float]
+
+pub let golden_m3rotfull_y : Array[Float]
+
+pub let golden_m3scan_a : Float
+
+pub let golden_m3scan_b : Array[Float]
+
+pub let golden_m3scan_c : Array[Float]
+
+pub let golden_m3scan_d : Float
+
+pub let golden_m3scan_dt : Array[Float]
+
+pub let golden_m3scan_final : Array[Float]
+
+pub let golden_m3scan_init : Array[Float]
+
+pub let golden_m3scan_lam : Array[Float]
+
+pub let golden_m3scan_prev_b : Array[Float]
+
+pub let golden_m3scan_prev_x : Array[Float]
+
+pub let golden_m3scan_x : Array[Float]
+
+pub let golden_m3scan_y : Array[Float]
+
+pub let golden_ssd_a : Array[Float]
+
+pub let golden_ssd_b : Array[Float]
+
+pub let golden_ssd_c : Array[Float]
+
+pub let golden_ssd_d : Array[Float]
+
+pub let golden_ssd_dt : Array[Float]
+
+pub let golden_ssd_final : Array[Float]
+
+pub let golden_ssd_init : Array[Float]
+
+pub let golden_ssd_x : Array[Float]
+
+pub let golden_ssd_y : Array[Float]
+
+pub fn mamba2_ssd_forward_chunked(Mamba2Config, FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float], Int32, Int32, chunk_size? : Int32, initial_state? : FixedArray[Float]) -> SsdOutput raise MambaError
+
+pub fn mamba2_ssd_forward_parallel(Mamba2Config, FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float], Int32, Int32, initial_state? : FixedArray[Float]) -> SsdOutput raise MambaError
+
+pub fn mamba2_ssd_forward_recurrent(Mamba2Config, FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float], Int32, Int32, initial_state? : FixedArray[Float]) -> SsdOutput raise MambaError
+
+pub fn mamba3_rotate_pair(Float, Float, Float) -> (Float, Float)
+
+pub fn mamba3_scan(FixedArray[Float], FixedArray[Float], Float, FixedArray[Float], FixedArray[Float], FixedArray[Float], Float, Int32, Int32, Int32, initial_state? : FixedArray[Float], theta? : FixedArray[Float]) -> Mamba3ScanOut raise MambaError
+
+pub fn rmsnorm_rows(FixedArray[Float], Int32, Int32, FixedArray[Float], Float) -> FixedArray[Float]
+
+pub fn sigmoid(Float) -> Float
+
+pub fn silu_scalar(Float) -> Float
+
+pub fn softplus_scalar(Float) -> Float
+
+// Errors
+pub suberror MambaError {
+  InvalidConfig(String)
+  ShapeMismatch(String)
+  DTypeMismatch(String)
+}
+
+// Types and methods
+pub(all) struct Conv1dState {
+  batch : Int32
+  channels : Int32
+  kernel_size : Int32
+  history : FixedArray[Float]
+}
+pub fn Conv1dState::new(Int32, Int32, Int32) -> Self raise MambaError
+pub fn Conv1dState::reset(Self) -> Unit
+
+pub struct DepthwiseConv1d {
+  channels : Int32
+  kernel_size : Int32
+  weight : @tensor.Tensor
+  bias : @tensor.Tensor?
+  w : FixedArray[Float]
+  b : FixedArray[Float]
+}
+pub fn DepthwiseConv1d::channels(Self) -> Int32
+pub fn DepthwiseConv1d::forward(Self, FixedArray[Float], Int32, Int32, Conv1dState) -> FixedArray[Float] raise MambaError
+pub fn DepthwiseConv1d::kernel_size(Self) -> Int32
+pub fn DepthwiseConv1d::new(Int32, Int32, @tensor.Tensor, bias? : @tensor.Tensor) -> Self raise MambaError
+
+pub struct Linear {
+  in_dim : Int32
+  out_dim : Int32
+  weight : @tensor.Tensor
+  bias : @tensor.Tensor?
+  packed : @gemm.PackedMatrixB
+  bias_buf : FixedArray[Float]?
+}
+pub fn Linear::forward(Self, @tensor.Tensor) -> @tensor.Tensor raise MambaError
+pub fn Linear::forward_rows(Self, FixedArray[Float], Int32) -> FixedArray[Float]
+pub fn Linear::in_dim(Self) -> Int32
+pub fn Linear::new(@tensor.Tensor, bias? : @tensor.Tensor) -> Self raise MambaError
+pub fn Linear::out_dim(Self) -> Int32
+
+pub struct Mamba1 {
+  cfg : Mamba1Config
+  in_proj : Linear
+  dt_proj : Linear
+  dt_bias : FixedArray[Float]
+  conv : DepthwiseConv1d
+  a_vals : FixedArray[Float]
+  d_vals : FixedArray[Float]
+  out_proj : Linear
+}
+pub fn Mamba1::a_values(Self) -> FixedArray[Float]
+pub fn Mamba1::config(Self) -> Mamba1Config
+pub fn Mamba1::forward(Self, @tensor.Tensor, state? : Mamba1State) -> @tensor.Tensor raise MambaError
+pub fn Mamba1::forward_raw(Self, FixedArray[Float], Int32, Int32, Mamba1State) -> FixedArray[Float] raise MambaError
+pub fn Mamba1::new(Mamba1Config, Linear, Linear, @tensor.Tensor, DepthwiseConv1d, @tensor.Tensor, @tensor.Tensor, Linear) -> Self raise MambaError
+pub fn Mamba1::step(Self, FixedArray[Float], Mamba1State) -> FixedArray[Float] raise MambaError
+
+pub(all) struct Mamba1Config {
+  d_model : Int32
+  d_state : Int32
+  d_inner : Int32
+  d_conv : Int32
+  dt_rank : Int32
+  dt_min : Float
+  dt_max : Float
+  eps : Float
+}
+pub fn Mamba1Config::new(Int32, d_state? : Int32, d_inner? : Int32, d_conv? : Int32, dt_rank? : Int32, dt_min? : Float, dt_max? : Float, eps? : Float) -> Self raise MambaError
+
+pub(all) struct Mamba1State {
+  batch : Int32
+  d_inner : Int32
+  d_state : Int32
+  conv : Conv1dState
+  ssm : FixedArray[Float]
+}
+pub fn Mamba1State::new(Mamba1Config, Int32) -> Self raise MambaError
+pub fn Mamba1State::reset(Self) -> Unit
+
+pub struct Mamba2 {
+  cfg : Mamba2Config
+  in_proj : Linear
+  dt_bias : FixedArray[Float]
+  conv : DepthwiseConv1d
+  a_vals : FixedArray[Float]
+  d_vals : FixedArray[Float]
+  out_proj : Linear
+}
+pub fn Mamba2::a_values(Self) -> FixedArray[Float]
+pub fn Mamba2::config(Self) -> Mamba2Config
+pub fn Mamba2::forward(Self, @tensor.Tensor, state? : Mamba2State) -> @tensor.Tensor raise MambaError
+pub fn Mamba2::forward_raw(Self, FixedArray[Float], Int32, Int32, Mamba2State) -> FixedArray[Float] raise MambaError
+pub fn Mamba2::new(Mamba2Config, Linear, @tensor.Tensor, DepthwiseConv1d, @tensor.Tensor, @tensor.Tensor, Linear) -> Self raise MambaError
+pub fn Mamba2::step(Self, FixedArray[Float], Mamba2State) -> FixedArray[Float] raise MambaError
+
+pub(all) struct Mamba2Config {
+  d_model : Int32
+  d_state : Int32
+  headdim : Int32
+  nheads : Int32
+  ngroups : Int32
+  d_conv : Int32
+  d_inner : Int32
+  dt_min : Float
+  dt_max : Float
+  eps : Float
+}
+pub fn Mamba2Config::new(Int32, d_state? : Int32, nheads? : Int32, headdim? : Int32, ngroups? : Int32, d_conv? : Int32, dt_min? : Float, dt_max? : Float, eps? : Float) -> Self raise MambaError
+
+pub(all) struct Mamba2State {
+  batch : Int32
+  nheads : Int32
+  headdim : Int32
+  d_state : Int32
+  conv : Conv1dState
+  ssm : FixedArray[Float]
+}
+pub fn Mamba2State::new(Mamba2Config, Int32) -> Self raise MambaError
+pub fn Mamba2State::reset(Self) -> Unit
+
+pub struct Mamba3 {
+  cfg : Mamba3Config
+  in_proj : Linear
+  dt_bias : FixedArray[Float]
+  lambda_bias : FixedArray[Float]
+  rot_base : FixedArray[Float]
+  conv : DepthwiseConv1d
+  a_vals : FixedArray[Float]
+  b_bias : FixedArray[Float]
+  c_bias : FixedArray[Float]
+  b_norm_weight : FixedArray[Float]
+  c_norm_weight : FixedArray[Float]
+  d_vals : FixedArray[Float]
+  out_proj : Linear
+  rot_freq : FixedArray[Float]
+}
+pub fn Mamba3::a_values(Self) -> FixedArray[Float]
+pub fn Mamba3::config(Self) -> Mamba3Config
+pub fn Mamba3::forward(Self, @tensor.Tensor, state? : Mamba3State) -> @tensor.Tensor raise MambaError
+pub fn Mamba3::forward_raw(Self, FixedArray[Float], Int32, Int32, Mamba3State) -> FixedArray[Float] raise MambaError
+pub fn Mamba3::new(Mamba3Config, Linear, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, DepthwiseConv1d, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, Linear) -> Self raise MambaError
+pub fn Mamba3::step(Self, FixedArray[Float], Mamba3State) -> FixedArray[Float] raise MambaError
+
+pub(all) struct Mamba3Config {
+  d_model : Int32
+  d_state : Int32
+  headdim : Int32
+  nheads : Int32
+  ngroups : Int32
+  d_conv : Int32
+  mimo_rank : Int32
+  x_dim : Int32
+  in_proj_dim : Int32
+  dt_min : Float
+  dt_max : Float
+  eps : Float
+  complex_state : Bool
+  use_bcnorm : Bool
+}
+pub fn Mamba3Config::new(Int32, d_state? : Int32, nheads? : Int32, headdim? : Int32, ngroups? : Int32, d_conv? : Int32, mimo_rank? : Int32, dt_min? : Float, dt_max? : Float, eps? : Float, complex_state? : Bool, use_bcnorm? : Bool) -> Self raise MambaError
+
+pub struct Mamba3ScanOut {
+  y : FixedArray[Float]
+  final_state : FixedArray[Float]
+  prev_b : FixedArray[Float]
+  prev_x : FixedArray[Float]
+}
+pub fn Mamba3ScanOut::final_state(Self) -> FixedArray[Float]
+pub fn Mamba3ScanOut::prev_b(Self) -> FixedArray[Float]
+pub fn Mamba3ScanOut::prev_x(Self) -> FixedArray[Float]
+pub fn Mamba3ScanOut::y(Self) -> FixedArray[Float]
+
+pub(all) struct Mamba3State {
+  batch : Int32
+  x_dim : Int32
+  nheads : Int32
+  headdim : Int32
+  d_state : Int32
+  rank : Int32
+  ngroups : Int32
+  conv : Conv1dState
+  ssm : FixedArray[Float]
+  prev_b : FixedArray[Float]
+  prev_x : FixedArray[Float]
+}
+pub fn Mamba3State::new(Mamba3Config, Int32) -> Self raise MambaError
+pub fn Mamba3State::reset(Self) -> Unit
+
+pub struct RMSNorm {
+  dim : Int32
+  weight_tensor : @tensor.Tensor
+  weight : FixedArray[Float]
+  eps : Float
+}
+pub fn RMSNorm::forward(Self, @tensor.Tensor) -> @tensor.Tensor raise MambaError
+pub fn RMSNorm::forward_rows(Self, FixedArray[Float], Int32) -> FixedArray[Float]
+pub fn RMSNorm::new(Int32, @tensor.Tensor, eps? : Float) -> Self raise MambaError
+
+pub struct SsdOutput {
+  y : FixedArray[Float]
+  final_state : FixedArray[Float]
+}
+pub fn SsdOutput::final_state(Self) -> FixedArray[Float]
+pub fn SsdOutput::y(Self) -> FixedArray[Float]
+
+// Type aliases
+
+// Traits

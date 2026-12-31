@@ -1,0 +1,6 @@
+import {
+  "i3eg1nner/mamba-moonbit" @lib,
+  "matrixlt/tensor",
+}
+
+pkgtype(kind: "executable")
