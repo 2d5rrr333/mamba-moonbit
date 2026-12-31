@@ -1,5 +1,8 @@
 # mamba-moonbit
 
+[![CI](https://github.com/2d5rrr333/mamba-moonbit/actions/workflows/stable_check.yml/badge.svg)](https://github.com/2d5rrr333/mamba-moonbit/actions/workflows/stable_check.yml)
+[![mooncakes.io](https://img.shields.io/badge/mooncakes.io-2d5rrr333%2Fmamba--moonbit-orange)](https://mooncakes.io/docs/2d5rrr333/mamba-moonbit)
+
 纯 **MoonBit** 实现的 Mamba-1 / Mamba-2 / Mamba-3 **float32 推理库**，无任何 C/C++ FFI，默认 SISO，保留 MIMO 开关。
 支持 `(batch, seq_len, d_model)` 整段前向（prefill）与带状态缓存的单步增量解码（decode）。
 
@@ -14,10 +17,14 @@
 
 ## 安装与使用
 
-本库**尚未发布到 mooncakes.io**，模块名为 `2d5rrr333/mamba-moonbit`。
+已发布到 [mooncakes.io](https://mooncakes.io/docs/2d5rrr333/mamba-moonbit)，在已有 MoonBit 模块中引入：
 
-- 发布后可通过 `moon add 2d5rrr333/mamba-moonbit` 引入（当前该命令尚不可用）。
-- 本地开发阶段：将本目录作为本地路径依赖引入，模块名为 `2d5rrr333/mamba-moonbit`；依赖方在 `moon.pkg` 中使用 `import { "2d5rrr333/mamba-moonbit" @lib }`（本仓库的 `cmd/main/moon.pkg` 即为此写法）。
+```bash
+moon add 2d5rrr333/mamba-moonbit
+```
+
+- 依赖方在 `moon.pkg` 中使用 `import { "2d5rrr333/mamba-moonbit" @mamba }`（本仓库的 `cmd/main/moon.pkg` 即为示例写法）。
+- 本地开发阶段也可将本仓库作为本地路径依赖引入，模块名同为 `2d5rrr333/mamba-moonbit`。
 - 在本仓库内可直接运行示例或测试：
   ```bash
   moon run cmd/main
