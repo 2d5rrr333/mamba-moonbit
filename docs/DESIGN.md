@@ -8,7 +8,7 @@
 - 增量解码：单步 `step`，状态包含 causal depthwise conv1d 历史与 SSM 状态（Mamba-3 额外保存上一步 B 与激活输入 x，用于 trapezoidal β 项）；
 - 同一套权重可交替执行 `forward(seq_len=T)` 与 `T` 次 `step`，两者数值一致（测试覆盖）。
 
-包结构为单 MoonBit 包 `i3eg1nner/mamba-moonbit`，依赖：
+包结构为单 MoonBit 包 `2d5rrr333/mamba-moonbit`，依赖：
 
 - `matrixlt/tensor`：公开张量类型 `@tensor.Tensor` 与形状/连续性工具；
 - `matrixlt/ml_kernels/gemm`：预打包 V128 GEMM 与即时 SIMD GEMM；

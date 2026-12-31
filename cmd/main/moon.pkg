@@ -1,5 +1,5 @@
 import {
-  "i3eg1nner/mamba-moonbit" @lib,
+  "2d5rrr333/mamba-moonbit" @lib,
   "matrixlt/tensor",
 }
 

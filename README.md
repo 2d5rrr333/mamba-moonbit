@@ -14,10 +14,10 @@
 
 ## 安装与使用
 
-本库**尚未发布到 mooncakes.io**，模块名为 `i3eg1nner/mamba-moonbit`。
+本库**尚未发布到 mooncakes.io**，模块名为 `2d5rrr333/mamba-moonbit`。
 
-- 发布后可通过 `moon add i3eg1nner/mamba-moonbit` 引入（当前该命令尚不可用）。
-- 本地开发阶段：将本目录作为本地路径依赖引入，模块名为 `i3eg1nner/mamba-moonbit`；依赖方在 `moon.pkg` 中使用 `import { "i3eg1nner/mamba-moonbit" @lib }`（本仓库的 `cmd/main/moon.pkg` 即为此写法）。
+- 发布后可通过 `moon add 2d5rrr333/mamba-moonbit` 引入（当前该命令尚不可用）。
+- 本地开发阶段：将本目录作为本地路径依赖引入，模块名为 `2d5rrr333/mamba-moonbit`；依赖方在 `moon.pkg` 中使用 `import { "2d5rrr333/mamba-moonbit" @lib }`（本仓库的 `cmd/main/moon.pkg` 即为此写法）。
 - 在本仓库内可直接运行示例或测试：
   ```bash
   moon run cmd/main
@@ -46,7 +46,7 @@ Mamba-3 forward (complex): shape=[1, 8, 8] first4=[0.07895155, 0.03966973, 0.010
 下面的代码片段为 API 用法示意（`nocheck`，权重变量需由调用方准备；完整可运行代码以 `cmd/main/main.mbt` 为准）。
 
 ```moonbit nocheck
-// moon.pkg 中需要引入本库：import { "i3eg1nner/mamba-moonbit" @mamba }
+// moon.pkg 中需要引入本库：import { "2d5rrr333/mamba-moonbit" @mamba }
 
 ///|
 test "mamba1 forward and incremental decode" {

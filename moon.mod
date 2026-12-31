@@ -9,7 +9,7 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "i3eg1nner/mamba-moonbit"
+name = "2d5rrr333/mamba-moonbit"
 
 version = "0.1.0"
 
